@@ -81,27 +81,11 @@ export const yearTabs: YTab[] = [
       {
         title: "g.ideal.title",
         cols: 1,
-        fields: [area("v.ideal", "v.ideal", 4)],
+        fields: [area("v.ideal", "v.ideal", 8)],
       },
-      {
-        title: "g.10.title",
-        cols: 2,
-        fields: [
-          area("v.10.live", "v.10.live"),
-          area("v.10.do", "v.10.do"),
-          area("v.10.earn", "v.10.earn"),
-          area("v.10.freedom", "v.10.freedom"),
-        ],
-      },
-      {
-        title: "g.5.title",
-        cols: 2,
-        fields: [
-          area("v.5.person", "v.5.person", 3),
-          area("v.5.created", "v.5.created", 3),
-        ],
-      },
-      { title: "g.1.title", cols: 1, fields: [area("v.1.change", "v.1.change", 3)] },
+      { title: "g.10.title", cols: 1, fields: [area("v.10", undefined, 6)] },
+      { title: "g.5.title", cols: 1, fields: [area("v.5", undefined, 6)] },
+      { title: "g.1.title", cols: 1, fields: [area("v.1", undefined, 6)] },
     ],
   },
 ];
@@ -124,8 +108,7 @@ export const SEASON_EMOJI: Record<Season, string> = {
   autumn: "🍁",
 };
 
-// Month names shown side by side in every row, in the order of the reference
-// sheet (ru · en · uk) regardless of the UI language.
+// Month names for the months table, picked by the current UI language.
 export const MONTH_NAMES: Record<Lang, string[]> = {
   ru: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -148,15 +131,8 @@ export const yearLabels: Record<Lang, Record<string, string>> = {
     "g.ideal.title": "Моя идеальная жизнь",
     "v.ideal": "Как выглядит моя жизнь, если всё складывается наилучшим образом?",
     "g.10.title": "Моё видение через 10 лет",
-    "v.10.live": "Я живу...",
-    "v.10.do": "Я занимаюсь...",
-    "v.10.earn": "Мой способ заработка...",
-    "v.10.freedom": "Моя свобода выглядит так...",
     "g.5.title": "Через 5 лет я...",
-    "v.5.person": "Какой я человек?",
-    "v.5.created": "Что я создала?",
-    "g.1.title": "Через 1 год я хочу...",
-    "v.1.change": "Что должно измениться?",
+    "g.1.title": "Через 1 год я...",
   },
 
   en: {
@@ -174,15 +150,8 @@ export const yearLabels: Record<Lang, Record<string, string>> = {
     "g.ideal.title": "My ideal life",
     "v.ideal": "What does my life look like if everything works out for the best?",
     "g.10.title": "My vision in 10 years",
-    "v.10.live": "I live...",
-    "v.10.do": "I do...",
-    "v.10.earn": "My way of earning...",
-    "v.10.freedom": "My freedom looks like...",
     "g.5.title": "In 5 years I...",
-    "v.5.person": "What kind of person am I?",
-    "v.5.created": "What have I created?",
-    "g.1.title": "In 1 year I want...",
-    "v.1.change": "What needs to change?",
+    "g.1.title": "In 1 year I...",
   },
 
   uk: {
@@ -200,14 +169,7 @@ export const yearLabels: Record<Lang, Record<string, string>> = {
     "g.ideal.title": "Моє ідеальне життя",
     "v.ideal": "Як виглядає моє життя, якщо все складається найкращим чином?",
     "g.10.title": "Моє бачення через 10 років",
-    "v.10.live": "Я живу...",
-    "v.10.do": "Я займаюсь...",
-    "v.10.earn": "Мій спосіб заробітку...",
-    "v.10.freedom": "Моя свобода виглядає так...",
     "g.5.title": "Через 5 років я...",
-    "v.5.person": "Яка я людина?",
-    "v.5.created": "Що я створила?",
-    "g.1.title": "Через 1 рік я хочу...",
-    "v.1.change": "Що має змінитися?",
+    "g.1.title": "Через 1 рік я...",
   },
 };

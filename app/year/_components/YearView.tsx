@@ -143,8 +143,8 @@ export function YearView({
     );
   };
 
-  // One block per month: the coloured name row from the reference sheet
-  // (number · emoji + ru · en · uk) with a free-text note right below it.
+  // One block per month: a season-coloured row (number · emoji + name in the
+  // UI language) with a free-text note right below it.
   const renderMonths = () => (
     <div className={`border ${colors.border}`}>
       {MONTH_SEASONS.map((season, m) => {
@@ -153,14 +153,12 @@ export function YearView({
         return (
           <div key={m} className={`border-b ${colors.border} last:border-b-0`}>
             <div
-              className={`grid grid-cols-[2rem_1fr_1fr_1fr] items-center gap-2 px-3 py-2.5 text-sm ${c.row} ${c.text}`}
+              className={`flex items-center gap-3 px-3 py-2.5 text-sm ${c.row} ${c.text}`}
             >
-              <span className="text-center font-semibold tabular-nums">{m + 1}</span>
-              <span className="truncate">
-                {SEASON_EMOJI[season]} {MONTH_NAMES.ru[m]}
+              <span className="w-6 text-center font-semibold tabular-nums">{m + 1}</span>
+              <span>
+                {SEASON_EMOJI[season]} {MONTH_NAMES[lang][m]}
               </span>
-              <span className="truncate">{MONTH_NAMES.en[m]}</span>
-              <span className="truncate">{MONTH_NAMES.uk[m]}</span>
             </div>
             <textarea
               value={get(key).note}
