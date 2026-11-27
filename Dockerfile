@@ -29,6 +29,12 @@ RUN addgroup -S nodejs && adduser -S nextjs -G nodejs
 # Create the uploads dir owned by the runtime user so the mounted volume
 # inherits writable ownership instead of defaulting to root.
 RUN mkdir -p /app/uploads && chown nextjs:nodejs /app/uploads
+# Prisma CLI for the Railway pre-deploy step (`prisma migrate deploy`).
+# The standalone output doesn't include it, so install it globally as root
+# (keep the version in sync with package.json).
+ARG PRISMA_VERSION=6.19.3
+RUN npm install -g prisma@${PRISMA_VERSION} && npm cache clean --force
+COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/public ./public
 # .next/standalone already contains the traced node_modules + server.js.
 COPY --from=builder /app/.next/standalone ./
