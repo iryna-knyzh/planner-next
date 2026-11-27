@@ -13,8 +13,7 @@ FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # prisma schema is needed because `postinstall` runs `prisma generate`.
 COPY prisma ./prisma
-RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile
 
 # --- builder: produce the standalone Next.js server ---
 FROM base AS builder
