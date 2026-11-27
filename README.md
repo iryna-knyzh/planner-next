@@ -1,14 +1,24 @@
 # Planner
 
-A minimalist day, week, and month planner. Built with Next.js (App Router) and
-backed by Postgres through Prisma, so your notes are saved on the server and
-persist across devices and restarts.
+A minimalist planner for your day, week, month and year. Built with Next.js
+(App Router) and backed by Postgres through Prisma, so your notes are saved on
+the server and persist across devices and restarts.
 
 ## Features
 
-- **Three views** — switch between **Day**, **Week**, and **Month** pages.
+- **Four views** — switch between **Day**, **Week**, **Month**, and **Year**
+  pages.
 - **Notes & themes** — write free-form notes for each day/week/month and set a
   "theme" (a focus or intention) per period. Edits save automatically.
+- **Year planner** — a tabbed life-planning sheet: a rich-text description of
+  the year, a season-coloured table of 12 months with a note under each, a list
+  of 50 numbered wishes, and a Global Vision tab (ideal life, 10 / 5 / 1 years).
+- **Habit tracker** — the Month page has a habit grid next to the day list: add
+  your own habits and tick them off day by day.
+- **Rich-text formatting** — select text in a note to get a floating toolbar
+  with bold, italic, underline, strikethrough and a five-colour highlighter.
+- **Three languages** — switch the interface between English, Russian and
+  Ukrainian; dates, weekdays and month names are localised too.
 - **Emoji** — the Week page has an emoji picker; pick an emoji and it is copied
   to your clipboard, ready to paste into any note.
 - **Images in notes** — on the **Day** page you can **paste** (Ctrl/Cmd+V) or
